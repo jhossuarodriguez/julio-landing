@@ -13,6 +13,7 @@ import FloatingBooking from "@/components/ui/FloatingBooking.astro";
 import WhatsAppChannel from "@/components/ui/WhatsAppChannel.astro";
 import BgTexture from "@/components/ui/BgTexture.astro";
 import Icon from "@/components/ui/Icon.astro";
+import ShareArticle from "@/components/ui/ShareArticle.astro";
 import { site, credentials } from "@/config/site";
 import { getArticles, articlePath, type Article } from "@/lib/medium";
 import { splitArticle, relatedService, relatedArticles, fmtDate } from "@/lib/articulo";
@@ -125,8 +126,10 @@ const schema = [
           }
         </div>
 
+        <ShareArticle url={abs(path)} title={article.title} class="mt-14 border-t border-forest/10 pt-8" />
+
         <!-- Autor -->
-        <div class="mt-16 flex flex-col gap-5 rounded-3xl border border-forest/10 bg-white/60 p-6 sm:flex-row sm:items-center sm:p-8">
+        <div class="mt-12 flex flex-col gap-5 rounded-3xl border border-forest/10 bg-white/60 p-6 sm:flex-row sm:items-center sm:p-8">
           <Image
             src={retrato}
             alt={`Retrato de ${site.name}`}

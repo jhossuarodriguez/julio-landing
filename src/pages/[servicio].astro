@@ -12,7 +12,7 @@ import FloatingBooking from "@/components/ui/FloatingBooking.astro";
 import WhatsAppChannel from "@/components/ui/WhatsAppChannel.astro";
 import BgTexture from "@/components/ui/BgTexture.astro";
 import Icon from "@/components/ui/Icon.astro";
-import { services, credentials, site, type ServiceSlug } from "@/config/site";
+import { services, credentials, site, bookingCenters, type ServiceSlug } from "@/config/site";
 import { servicePages } from "@/data/servicios";
 import { getArticles, ARTICLES_SHOWN, articlePath } from "@/lib/medium";
 import { relatedService } from "@/lib/articulo";
@@ -41,10 +41,13 @@ const onHome = new Set(allArticles.slice(0, ARTICLES_SHOWN).map((a) => a.id));
 const afines = allArticles.filter((a) => relatedService(a).slug === page.slug);
 const articles = [...afines.filter((a) => !onHome.has(a.id)), ...afines.filter((a) => onHome.has(a.id))].slice(0, ARTICLES_SHOWN);
 
+// "Los Prados, Serrallés y El Vergel"
+const barrios = bookingCenters.map((c) => c.address?.neighborhood).filter(Boolean);
+const centersText = `tres centros de Santo Domingo (${barrios.slice(0, -1).join(", ")} y ${barrios.at(-1)})`;
 const fmtDate = (iso: string) =>
   new Intl.DateTimeFormat("es-DO", {
     day: "numeric",
-    month: "short",
+    month: "long",
     year: "numeric",
     timeZone: "America/Santo_Domingo",
   }).format(new Date(iso));
@@ -104,16 +107,13 @@ const schema = [
               <li aria-current="page" class="text-cream">{service.title}</li>
             </ol>
           </nav>
-          <h1 class="mt-4">
-            <span class="eyebrow block leading-relaxed tracking-[0.22em] text-sage-300">
-              {site.role} · Presencial y online
-            </span>
-            {" "}
-            <span class="mt-5 block font-display text-[2.5rem] leading-[1.08] text-cream sm:text-5xl lg:text-6xl">
-              {page.h1}
-            </span>
-          </h1>
+          <p class="eyebrow mt-4 leading-relaxed tracking-[0.22em] text-sage-300">{site.role} · Presencial y online</p>
+          <h1 class="mt-5 font-display text-[2.5rem] leading-[1.08] text-cream sm:text-5xl lg:text-6xl">{page.h1}</h1>
           <p class="mt-6 max-w-xl text-base leading-relaxed font-light text-linen/85 sm:text-lg">{page.lead}</p>
+          <!-- Quién atiende, en una frase autocontenida (la citan buscadores e IA) -->
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-linen/75">
+            {`Te atiende ${site.name}, ${site.role.toLowerCase()} (Exequátur ${credentials.exequatur} · CODOPSI ${credentials.codopsi}), de forma presencial en ${centersText} y online, con un enfoque ${credentials.approach.toLowerCase().replace(",", "")}.`}
+          </p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="#agenda" class="btn-primary px-8 py-3.5 text-base">
               <Icon name="calendar" class="size-5" />

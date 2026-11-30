@@ -1,0 +1,8 @@
+# Sin barra final → con barra, permanente (301). Sin estas reglas, Cloudflare
+# (html_handling "auto-trailing-slash") responde con un 307 temporal.
+/terapia-individual  /terapia-individual/  301
+/terapia-de-pareja   /terapia-de-pareja/   301
+/terapia-sexual      /terapia-sexual/      301
+/terapia-familiar    /terapia-familiar/    301
+/articulos           /articulos/           301
+/privacidad          /privacidad/          301

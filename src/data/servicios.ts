@@ -65,7 +65,7 @@ const feesFaq: Faq = {
 export const servicePages: Record<ServiceSlug, ServicePage> = {
   sexual: {
     slug: "sexual",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     seoTitle: "Terapia Sexual en Santo Domingo · Julio Sánchez, Psicólogo",
     description:
       "Terapia sexual en Santo Domingo: comunicación sobre la intimidad, diferencias de deseo y cambios en la vida sexual. Individual o en pareja, sin juicios.",
@@ -83,7 +83,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
       "Ofrezco un espacio respetuoso, sin juicios ni discriminación, para conversar sobre inquietudes relacionadas con la sexualidad y la intimidad. El acompañamiento se ajusta a las necesidades de cada persona o pareja y a los objetivos que acuerden en consulta.",
     approach: [
       "La terapia sexual es una forma de psicoterapia: se trabaja conversando. No hay exploraciones físicas ni ejercicios que te hagan sentir incómodo o incómoda; todo se hace a tu ritmo y con tu consentimiento.",
-      "Trabajo desde un enfoque sistémico breve, orientado a la construcción de soluciones. Más que quedarnos solo en el problema, buscamos entender cómo se mantiene la dificultad en tu vida y en tu relación, y construimos pasos concretos para cambiarla. Juntos definiremos metas de trabajo realistas y respuestas acordes con sus circunstancias.",
+      "Trabajo desde un enfoque sistémico breve, orientado a la construcción de soluciones. Más que quedarnos solo en el problema, buscamos entender cómo se mantiene la dificultad en tu vida y en tu relación, y construimos pasos concretos para cambiarla. Juntos definiremos metas de trabajo realistas y respuestas acordes con tus circunstancias.",
       "Si una dificultad puede tener un origen físico u hormonal, te recomendaré una valoración médica (por ejemplo, con urología o ginecología) para abordarla de forma integral y en paralelo.",
     ],
     relevantCredentials: [
@@ -148,7 +148,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
 
   pareja: {
     slug: "pareja",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     seoTitle: "Terapia de Pareja en Santo Domingo · Julio Sánchez",
     description:
       "Terapia de pareja en Santo Domingo con un psicólogo con maestría en Terapia Familiar y de Pareja: comunicación, conflictos y crisis de confianza.",
@@ -230,7 +230,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
 
   individual: {
     slug: "individual",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     seoTitle: "Terapia Psicológica en Santo Domingo · Julio Sánchez",
     description:
       "Terapia individual en Santo Domingo con un psicólogo clínico: ansiedad, tristeza, estrés, duelo, rupturas y condiciones crónicas. Presencial u online.",
@@ -311,7 +311,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
 
   familiar: {
     slug: "familiar",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     seoTitle: "Terapia Familiar en Santo Domingo · Julio Sánchez, Psicólogo",
     description:
       "Terapia familiar en Santo Domingo para familias con hijos adultos: comunicación, conflictos recurrentes y relaciones más claras. Presencial u online.",
@@ -343,7 +343,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
       },
       {
         title: "Primera sesión",
-        text: "Asisten quienes consideren apropiados. Conversamos sobre lo que les trae y lo que cada uno quisiera que cambiara.",
+        text: "Asisten las personas de la familia que ustedes consideren oportuno. Conversamos sobre lo que les trae y lo que cada uno quisiera que cambiara.",
       },
       {
         title: "Objetivos en común",
@@ -368,7 +368,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
       },
       {
         q: "¿Tienen que asistir todos los miembros de la familia?",
-        a: "No necesariamente. A la primera sesión es apropiado que asistan quienes consideren adecuados, y el propio proceso irá determinando quiénes deben participar y en qué momento, según se requiera en consulta. La terapia familiar —igual que la de pareja— no se define por el número de personas que asisten, sino por un método de trabajo con su propio marco teórico, orientado a resolver los problemas que motivan la consulta.",
+        a: "No necesariamente. A la primera sesión pueden asistir las personas que ustedes consideren oportuno, y el propio proceso irá determinando quiénes deben participar y en qué momento, según se requiera en consulta. La terapia familiar —igual que la de pareja— no se define por el número de personas que asisten, sino por un método de trabajo con su propio marco teórico, orientado a resolver los problemas que motivan la consulta.",
       },
       {
         q: "¿Tomas partido por alguien de la familia?",

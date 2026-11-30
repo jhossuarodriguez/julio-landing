@@ -23,28 +23,50 @@ const SP = "[\\s\\u200a\\u00a0]*";
 
 /**
  * Rayas de inciso a la española: «texto —inciso— texto» (Medium escribe «texto — inciso — texto»).
- * Se emparejan dentro de cada párrafo; una raya sin pareja abre un inciso que llega al final de la frase.
+ * Se emparejan dentro de cada párrafo; una raya sin pareja abre un inciso que llega al final de
+ * la frase, y se cierra antes del punto: «…del vínculo —y, en especial, del matrimonio—.».
  */
 function rayas(block: string): string {
   let open = false;
-  return block.replace(new RegExp(`${SP}—${SP}`, "g"), (m: string, i: number, s: string) => {
+  let lastOpen = -1;
+  let out = "";
+  let last = 0;
+  for (const m of block.matchAll(new RegExp(`${SP}—${SP}`, "g"))) {
+    const i = m.index;
+    out += block.slice(last, i);
+    last = i + m[0].length;
     open = !open;
-    const after = s[i + m.length] ?? "";
-    if (open) return (i === 0 || /[(>]/.test(s[i - 1]) ? "" : " ") + "—";
-    return "—" + (/[\p{L}\p{N}“«¿¡(]/u.test(after) ? " " : "");
-  });
+    if (open) {
+      out += (i === 0 || /[(>]/.test(block[i - 1]) ? "" : " ") + "—";
+      lastOpen = out.length;
+    } else {
+      out += "—" + (/[\p{L}\p{N}“«¿¡(]/u.test(block[last] ?? "") ? " " : "");
+    }
+  }
+  out += block.slice(last);
+  if (open) {
+    // Cierre implícito: antes del primer punto o punto y coma que termina la frase
+    const end = out.slice(lastOpen).search(/[.;](?=[\s<]|$)/);
+    if (end >= 0) out = out.slice(0, lastOpen + end) + "—" + out.slice(lastOpen + end);
+  }
+  return out;
 }
+
+/** Punto después de las comillas de cierre (RAE): «…presente.”» → «…presente”.» */
+const comillas = (s: string) => s.replace(/(?<!\.)\.”/g, "”.").replace(/(?<!\.)\.(<\/(?:em|strong)>)”/g, "$1”.");
 
 /**
  * Ortotipografía común a todos los artículos (Medium usa convenciones del inglés):
- * rayas de inciso, punto después de las comillas de cierre (RAE) y jerarquía de títulos
- * (si el artículo no tiene H2, sus H3 pasan a H2 para no saltar niveles bajo el H1).
+ * comillas, rayas de inciso y jerarquía de títulos. Si el artículo no tiene H2, sus H3 pasan a
+ * H2 (no saltar niveles bajo el H1) y los párrafos que son solo una frase corta en negrita
+ * —los subtítulos que Medium deja como texto— se convierten en H2.
  */
 function ortotipografia(html: string): string {
+  html = comillas(html);
   html = html.replace(/<(p|li|blockquote|h[2-4])>([\s\S]*?)<\/\1>/g, (_, tag, inner) => `<${tag}>${rayas(inner)}</${tag}>`);
-  html = html.replace(/(?<!\.)\.”/g, "”.").replace(/(?<!\.)\.(<\/(?:em|strong)>)”/g, "$1”.");
-  if (!html.includes("<h2") && html.includes("<h3")) {
+  if (!html.includes("<h2")) {
     html = html.replace(/<(\/?)h3>/g, "<$1h2>").replace(/<(\/?)h4>/g, "<$1h3>");
+    html = html.replace(/<p><strong>([^<]{3,90}?)[.:]?<\/strong><\/p>/g, "<h2>$1</h2>");
   }
   return html;
 }
@@ -60,7 +82,7 @@ function corregir(a: Article): Article {
     html = html.replaceAll(f, to);
     excerpt = excerpt.replaceAll(f, to);
   }
-  return { ...a, title: c?.title ?? a.title, html: ortotipografia(html), excerpt: rayas(excerpt).replace(/(?<!\.)\.”/g, "”.") };
+  return { ...a, title: c?.title ?? a.title, html: ortotipografia(html), excerpt: rayas(comillas(excerpt)) };
 }
 
 let cache: Promise<Article[]> | undefined;

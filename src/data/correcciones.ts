@@ -14,12 +14,21 @@
  */
 export const correcciones: Record<string, { title?: string; replace?: [string, string][] }> = {
   // Dos comportamientos que matan tu matrimonio
-  a13c5fa45264: { title: "Dos comportamientos que matan tu matrimonio" },
+  a13c5fa45264: {
+    title: "Dos comportamientos que matan tu matrimonio",
+    replace: [["Pero al mismo tiempo, funcionan", "Pero, al mismo tiempo, funcionan"]],
+  },
+
+  // 11 formas para mostrar comprensión
+  fd42d4170461: { replace: [["emociones y/o ideas rígidas", "emociones o ideas rígidas"]] },
 
   // La naturaleza del tiempo para sanar tras la traición en una relación
   "23b0bceafff2": {
     replace: [
       ["discusiones, y reproches", "discusiones y reproches"],
+      ["Pongamos un ejemplo: Tras", "Pongamos un ejemplo: tras"],
+      ["Veamos un ejemplo: Dos", "Veamos un ejemplo: dos"],
+      ["y por tanto, merecen", "y, por tanto, merecen"],
     ],
   },
 
@@ -68,6 +77,10 @@ export const correcciones: Record<string, { title?: string; replace?: [string, s
       ["de la relación, (por ejemplo", "de la relación (por ejemplo"],
       ["la opinion de", "la opinión de"],
       ["para escuchar, y comprender", "para escuchar y comprender"],
+      ["reflexionar: <strong>¿Qué es", "reflexionar: <strong>¿qué es"],
+      ["preguntarte: <strong>¿Qué hace", "preguntarte: <strong>¿qué hace"],
+      ["no reside tanto en el acto en sí, sino en", "no reside tanto en el acto en sí como en"],
+      ["traición para ti y tu pareja</strong>", "traición para ti y tu pareja.</strong>"],
     ],
   },
 };

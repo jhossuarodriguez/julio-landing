@@ -23,8 +23,9 @@ const { href = BOOKING_HREF } = Astro.props;
 
 <script>
   const btn = document.getElementById("floating-booking")!;
-  const agenda = document.getElementById("agenda");
-  let agendaVisible = false;
+  // Zonas donde se oculta: las tarjetas de reserva y el pie de página (no tapa sus enlaces)
+  const zones = [document.getElementById("agenda"), document.querySelector("footer")].filter(Boolean) as HTMLElement[];
+  const visible = new Set<Element>();
   // Al bajar se oculta para no tapar el texto que se lee; al subir vuelve a aparecer
   let lastY = window.scrollY;
   let scrollingDown = false;
@@ -35,17 +36,18 @@ const { href = BOOKING_HREF } = Astro.props;
       scrollingDown = y > lastY;
       lastY = y;
     }
-    const show = y > window.innerHeight * 0.8 && !agendaVisible && !scrollingDown;
+    const show = y > window.innerHeight * 0.8 && visible.size === 0 && !scrollingDown;
     btn.dataset.visible = String(show);
     btn.tabIndex = show ? 0 : -1;
     btn.setAttribute("aria-hidden", String(!show));
   };
 
-  if (agenda && "IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      agendaVisible = entry.isIntersecting;
+  if (zones.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
       update();
-    }).observe(agenda);
+    });
+    zones.forEach((z) => io.observe(z));
   }
   window.addEventListener("scroll", update, { passive: true });
   update();

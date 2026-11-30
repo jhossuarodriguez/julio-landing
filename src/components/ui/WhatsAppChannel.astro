@@ -63,7 +63,8 @@ import { site } from "@/config/site";
   // Secciones donde el botón estorba: las tarjetas de reserva y el bloque de contacto
   // En móvil también sobre la cuadrícula de servicios, donde taparía los enlaces "Saber más"
   const ids = ["agenda", "contacto", ...(window.matchMedia("(max-width: 639px)").matches ? ["servicios"] : [])];
-  const zones = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  // y el pie de página, para no tapar sus enlaces al subir
+  const zones = [...ids.map((id) => document.getElementById(id)), document.querySelector("footer")].filter(Boolean) as HTMLElement[];
   const visible = new Set<Element>();
 
   let lastY = window.scrollY;

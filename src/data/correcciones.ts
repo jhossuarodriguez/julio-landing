@@ -5,6 +5,9 @@
  * - `title`: título corregido (la URL del artículo no cambia: el slug está congelado).
  * - `replace`: pares [texto en Medium, texto corregido] para el cuerpo y el extracto.
  *
+ * Las rayas de inciso, las comillas de cierre y los niveles de título se normalizan para todos
+ * los artículos en @/lib/medium (no hace falta añadirlos aquí).
+ *
  * Ojo: Medium usa espacios especiales (\u00a0 no separable, \u200a fino alrededor de "—").
  * Si Julio corrige el texto en Medium, el build avisa de que la corrección ya no hace falta
  * y se puede borrar de aquí. Solo ortografía y gramática: nunca cambiar el contenido clínico.
@@ -17,7 +20,6 @@ export const correcciones: Record<string, { title?: string; replace?: [string, s
   "23b0bceafff2": {
     replace: [
       ["discusiones, y reproches", "discusiones y reproches"],
-      ["el otro\u200a—\u200a, bloqueamos", "el otro—, bloqueamos"],
     ],
   },
 
@@ -34,13 +36,21 @@ export const correcciones: Record<string, { title?: string; replace?: [string, s
   "774b52700111": {
     title: "Celos e inseguridad en la pareja: cómo romper el ciclo de la duda y el miedo",
     // Números con emoji incompleto ("1️") → "1."
-    replace: ["1", "2", "3", "4"].map((n): [string, string] => [`${n}️ <strong>`, `${n}. <strong>`]),
+    replace: [
+      ...["1", "2", "3", "4"].map((n): [string, string] => [`${n}️ <strong>`, `${n}. <strong>`]),
+      ["<h2>Celos vs. Inseguridad:", "<h2>Celos frente a inseguridad:"],
+    ],
   },
 
   // Cuánto me cuesta terminar esa relación de pareja
   ff597bb5aca6: {
     title: "Cuánto me cuesta terminar esa relación de pareja",
     replace: [
+      // Viñetas con emoji → lista
+      [
+        "<p>🔹 <em>“No quiero que él sufra o piense mal de mí por terminar la relación.”</em><br />🔹 <em>“No quiero que sienta que lo abandono.”</em></p>",
+        "<ul><li><em>“No quiero que él sufra o piense mal de mí por terminar la relación.”</em></li><li><em>“No quiero que sienta que lo abandono.”</em></li></ul>",
+      ],
       // Subtítulo que repetía el título al inicio del artículo
       ["<h2>Cuanto me cuesta terminar esa relación de\u00a0pareja</h2>", ""],
       [
